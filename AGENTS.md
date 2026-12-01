@@ -1,19 +1,20 @@
 # Laravel for Rust Application
 
-This is a full-stack Laravel for Rust application with an Inertia + React + TypeScript + Tailwind frontend.
+This is a full-stack Laravel for Rust application with an Inertia + React + TypeScript + Tailwind frontend built with Flux for React components. It ships registration, login, logout, and password reset.
 
 ## Project Layout
 
 - `src/app.rs` — Application configuration (`Application::configure()`), migrations, auth, routing, and middleware.
 - `src/routes/` — Route definitions (`web.rs`, `api.rs`, `channels.rs`).
-- `src/http/handlers/` — Request handlers organized by resource.
+- `src/http/handlers/` — Request handlers organized by resource (`auth/` holds sessions, registrations, and password resets).
 - `src/http/middleware/` — Application middleware (including `HandleInertiaRequests`).
 - `src/models/` — Database models and factories.
 - `src/config/` — Application configuration structs.
 - `src/console/` — Console commands.
 - `src/events/` & `src/listeners/` — Application events and listeners.
 - `database/migrations/` — SQL migrations.
-- `resources/js/pages/` — Inertia React page components.
+- `resources/js/pages/` — Inertia React page components (`auth/` holds the login, registration, and password reset pages).
+- `resources/js/layouts/` — `AppLayout` (Flux sidebar with inset main) and `AuthLayout`.
 - `tests/` — Feature and direct component tests (`#[laravel::test]`).
 
 ## Commands
