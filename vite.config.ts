@@ -13,7 +13,8 @@ export default defineConfig({
         printWidth: 120,
         tabWidth: 4,
         singleQuote: true,
-        ignorePatterns: ['**/*.md', 'resources/views/**'],
+        // Solo writes solo.yml itself, with its own indentation.
+        ignorePatterns: ['**/*.md', 'resources/views/**', 'solo.yml'],
     },
     plugins: lazyPlugins(() => [
         laravel({
