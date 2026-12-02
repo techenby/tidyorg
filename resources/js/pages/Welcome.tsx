@@ -1,7 +1,5 @@
-import { Button, Card, Heading, Link, Text } from '@fluxui-dev/react';
+import { Brand, Button, Card, Heading, Link, Text } from '@fluxui-dev/react';
 import { Head, usePage } from '@inertiajs/react';
-
-import laravel from '../../images/laravel.svg';
 
 interface Props {
     laravelVersion: string;
@@ -14,7 +12,7 @@ const links = [
 ];
 
 export default function Welcome({ laravelVersion }: Props) {
-    const { auth } = usePage().props;
+    const { name, auth } = usePage().props;
 
     return (
         <div className="flex min-h-dvh flex-col bg-zinc-50 p-6 dark:bg-zinc-900">
@@ -39,7 +37,11 @@ export default function Welcome({ laravelVersion }: Props) {
 
             <main className="flex flex-1 items-center justify-center py-10">
                 <Card size="lg" className="w-full max-w-lg">
-                    <img src={laravel} alt="Laravel" className="h-8 w-auto dark:invert" />
+                    <Brand
+                        name={name}
+                        logo={<span className="font-semibold">{name.charAt(0)}</span>}
+                        logoClassName="bg-accent text-accent-foreground"
+                    />
 
                     <Heading size="lg" level={1} className="mt-8">
                         Authentication starter kit
